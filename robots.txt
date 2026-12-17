@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xtrapnation.github.io/Geometry-Dash-YouTuber-Tracker/sitemap.xml
