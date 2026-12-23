@@ -1,11 +1,13 @@
 name: Newest numbers on the front page
 
-# After the nightly updates of both trackers (07:05 to 08:35 UTC, and 11:05 / 11:35 when a night went wrong). Reads their
+# After the nightly updates of both trackers (07:05 to 08:35 UTC, and 11:05 / 11:35 when a night went wrong). GitHub can start
+# those hours late, so there's one more in the evening. Reads their
 # public files, so it needs no keys, and changes nothing but index.html. Nothing new: no commit.
 on:
   schedule:
     - cron: '20 9 * * *'
     - cron: '20 12 * * *'
+    - cron: '20 17 * * *'
   workflow_dispatch:         # "Run workflow" button in the Actions tab
 
 permissions:
