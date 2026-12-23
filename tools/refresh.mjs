@@ -7,7 +7,7 @@
 //
 // If anything about a game's data isn't right (missing, incomplete, days old, older than what the page has), that game
 // stays as it is in the page, the other one is still written, and it says what was wrong at the end. Numbers that
-// couldn't be renewed for 25 days are taken out: YouTube's rules allow 30. Nothing newer than the page: nothing is written.
+// couldn't be renewed for 25 days are taken out: they are too old to show. Nothing newer than the page: nothing is written.
 
 import fs from 'node:fs';
 
