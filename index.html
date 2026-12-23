@@ -3,54 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChannelRanks: gaming YouTubers ranked by subscribers and growth</title>
-<meta name="description" content="Subscriber counts, growth and rankings for gaming YouTubers, one game at a time. Now tracking 2,000+ Geometry Dash creators, updated every night.">
+<title>ChannelRanks: gaming YouTubers ranked by subscribers</title>
+<meta name="description" content="Find any Geometry Dash creator and see where they rank:  channels with subscribers, views and uploads, updated every night.">
 <link rel="canonical" href="https://channelranks.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060a10">
 <meta property="og:site_name" content="ChannelRanks">
-<meta property="og:title" content="ChannelRanks">
-<meta property="og:description" content="Subscriber counts, growth and rankings for gaming YouTubers, one game at a time.">
+<meta property="og:title" content="ChannelRanks: gaming YouTubers, ranked">
+<meta property="og:description" content="Find any Geometry Dash creator and see where they rank.  channels, updated every night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://channelranks.com/">
-<meta property="og:image" content="https://channelranks.com/logo-512.png">
+<meta property="og:image" content="https://channelranks.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ChannelRanks","alternateName":"channelranks.com","url":"https://channelranks.com/"}
 </script>
+<!-- the same setting as in the tracker: whoever picked light there gets light here -->
+<script>try{if(localStorage.getItem('gd-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('[name=theme-color]').content='#f3f6fa'}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://yt3.ggpht.com">
+<!-- the same font file as the tracker, so it's already there when someone goes on -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:#060a10;color:#e6edf5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-  main{max-width:640px;margin:0 auto;padding:clamp(48px,14vh,140px) 20px 48px}
-  h1{margin:0;font-size:clamp(34px,8vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
-  h1 b{color:#29c2ee}
-  .say{margin:12px 0 32px;color:#a9b5c7;font-size:18px}
-  .game{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid #1d2938;border-radius:16px;background:#0c121b;color:inherit;text-decoration:none}
-  .game:hover{border-color:#29c2ee}
-  .game img{border-radius:14px;flex:none}
-  .game strong{display:block;font-size:20px}
-  .game span span{color:#a9b5c7}
-  .more{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px}
-  .more a{color:#6ad8f7;display:inline-block;padding:6px 0}
-  a:focus-visible{outline:2px solid #6ad8f7;outline-offset:3px;border-radius:6px}
-  .game:focus-visible{border-radius:16px}
+/* Until the web font arrives the device's own font stands in, stretched to the same size (from the tracker's css/site.css) */
+@font-face{font-family:'Stand-in S';font-weight:400 500;src:local('Segoe UI');size-adjust:104.5%;ascent-override:99.3%;descent-override:21.2%;line-gap-override:0%}
+@font-face{font-family:'Stand-in S';font-weight:600;src:local('Segoe UI Semibold'),local('Segoe UI Bold');size-adjust:105%;ascent-override:98.9%;descent-override:21.1%;line-gap-override:0%}
+@font-face{font-family:'Stand-in S';font-weight:700 900;src:local('Segoe UI Bold');size-adjust:102.2%;ascent-override:101.6%;descent-override:21.7%;line-gap-override:0%}
+@font-face{font-family:'Stand-in R';font-weight:400 500;src:local('Roboto'),local('Roboto-Regular');size-adjust:104.2%;ascent-override:99.6%;descent-override:21.3%;line-gap-override:0%}
+@font-face{font-family:'Stand-in R';font-weight:600 900;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:106%;ascent-override:97.9%;descent-override:20.9%;line-gap-override:0%}
+@font-face{font-family:'Stand-in A';font-weight:400 500;src:local('Arial'),local('ArialMT');size-adjust:104.1%;ascent-override:99.7%;descent-override:21.3%;line-gap-override:0%}
+@font-face{font-family:'Stand-in A';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:100.5%;ascent-override:103.3%;descent-override:22.1%;line-gap-override:0%}
+
+:root{color-scheme:dark;--bg:#060a10;--surface:#0c121b;--surface-2:#111926;--line:rgba(160,200,240,.11);--line-2:rgba(160,200,240,.2);--text:#e8eef7;--text-2:#a9b5c7;--muted:#8794a9;
+  --accent:#29c2ee;--link:#6ad8f7;--ink:#03202b;--tail:rgba(41,194,238,.1);--tip:rgba(41,194,238,.72);--shadow:0 24px 64px rgba(0,0,0,.55)}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fa;--surface:#fff;--surface-2:#eaf0f6;--line:rgba(15,40,70,.12);--line-2:rgba(15,40,70,.24);--text:#0d1726;--text-2:#3c4b61;--muted:#5d6c82;
+  --accent:#066c91;--link:#066c91;--ink:#fff;--tail:rgba(6,108,145,.1);--tip:rgba(6,108,145,.66);--shadow:0 24px 64px rgba(15,40,70,.18)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 'Plus Jakarta Sans','Stand-in S','Stand-in R','Stand-in A',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+ol,ul{list-style:none}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.head{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800;letter-spacing:-.015em}
+.brand svg{width:34px;height:34px;flex:none}
+.theme{margin-right:-12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--text-2);cursor:pointer}
+.theme:hover{background:var(--surface-2);color:var(--text)}
+.theme svg{width:20px;height:20px}
+[data-theme=light] .moon,:root:not([data-theme=light]) .sun{display:none}
+
+/* ── the opening: find someone on the left, the ten biggest on the right ── */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;padding:44px 0 88px;align-items:start}
+.intro{align-self:center;padding-bottom:56px}
+h1{font-size:clamp(38px,5.1vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.say{margin-top:20px;color:var(--text-2);font-size:18px;max-width:440px}
+.find{position:relative;margin-top:34px}
+.find label{display:block;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--text-2)}
+.box{display:flex;align-items:center;gap:12px;height:58px;padding:0 6px 0 18px;border:1px solid var(--line-2);border-radius:15px;background:var(--surface)}
+.box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tail)}
+.box>svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.box input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:17px;font-weight:500}
+.box input::placeholder{color:var(--muted);opacity:1}
+.box input::-webkit-search-cancel-button{display:none}
+.go{height:46px;padding:0 20px;border:0;border-radius:11px;background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.hits{position:absolute;z-index:5;top:calc(100% + 8px);left:0;right:0;padding:6px;border:1px solid var(--line-2);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
+.hits li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 12px;border-radius:10px;cursor:pointer}
+.hits li[aria-selected=true],.hits li[role=option]:hover{background:var(--surface-2)}
+.hits .no{color:var(--muted);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.hits b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hits .subs{color:var(--text-2);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.hits .none{display:block;color:var(--text-2);cursor:default}
+.also{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-size:15px;font-weight:600}
+.also a,.all{font-size:15px;font-weight:600;color:var(--link);display:inline-block;padding:8px 0}
+.also a:hover,.all:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.part{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;margin-bottom:18px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
+.when{color:var(--muted);font-size:14px}
+
+/* Each bar is as long as the subscriber count, from the same start; the picture sits on its tip. --room is kept free
+   on the right for the name next to the longest bar. */
+.ladder{--room:176px;--pic:46px;--no:38px;position:relative;padding-bottom:26px}
+.ladder a{display:grid;grid-template-columns:var(--no) minmax(0,1fr);align-items:center;height:58px;position:relative}
+.no{font-variant-numeric:tabular-nums}
+.ladder .no{font-size:17px;font-weight:700;color:var(--muted)}
+.ladder li:nth-child(-n+3) .no{color:var(--text)}
+.track{display:flex;align-items:center;min-width:0}
+.bar{flex:none;width:calc((100% - var(--room))*var(--w));height:20px;border-radius:4px;background:linear-gradient(90deg,var(--tail),var(--tip));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pic{flex:none;width:var(--pic);height:var(--pic);margin-left:calc(var(--pic)/-2);border-radius:50%;background:var(--surface-2);box-shadow:0 0 0 3px var(--bg);object-fit:cover}
+.who{min-width:0;margin-left:8px;padding:0 6px;line-height:1.3;background:var(--bg)}
+.who b{display:block;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who span{font-size:15px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.ladder a:hover .bar{background:linear-gradient(90deg,var(--tail),var(--accent))}
+.ladder a:hover b,.steps a:hover b,.vids a:hover{color:var(--link)}
+.axis{position:absolute;inset:0 var(--room) 0 var(--no);pointer-events:none}
+.axis i{position:absolute;top:0;bottom:22px;left:calc(100%*var(--at));width:1px;background:var(--line)}
+.axis span{position:absolute;bottom:0;left:calc(100%*var(--at));transform:translateX(-50%);font-size:12.5px;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.band{border-top:1px solid var(--line);padding:52px 0 60px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px}
+.steps a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}
+.steps .pic{grid-row:span 2;margin:0;width:52px;height:52px;box-shadow:none}
+.steps strong{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.steps .by{display:flex;gap:8px;min-width:0;font-size:14px;color:var(--muted)}
+.steps b{font-weight:600;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.steps time{flex:none}
+
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.vids img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.vids .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.vids p{margin-top:2px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 10px}
+.vids p a{color:var(--text-2);font-weight:600;padding:5px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vids p span{padding:5px 0}
+
+.foot{color:var(--muted);font-size:14px}
+.foot nav{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:14px}
+.foot nav a{color:var(--text-2);font-weight:600;padding:9px 0}
+.foot p+p{margin-top:4px;padding-bottom:44px}
+.foot p a{display:inline-block;padding:2px 0;color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1020px){.intro{padding:0}.hero{grid-template-columns:minmax(0,1fr);gap:52px;padding:32px 0 64px}.say{max-width:640px}.find{max-width:560px}.steps,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.wrap{padding:0 18px}.head{height:64px}.hero{padding:20px 0 48px;gap:44px}.say{font-size:17px;margin-top:16px}.find{margin-top:26px}
+  .ladder{--room:152px;--pic:40px;--no:32px}.ladder a{height:54px}.who{margin-left:5px}.who b{font-size:15px}.who span{font-size:14px}
+  .band{padding:40px 0 44px}.steps{gap:24px 16px}.steps a{gap:0 11px}.steps .pic{width:42px;height:42px}.steps strong{font-size:20px}.steps .by{flex-direction:column;gap:0;font-size:13px}
+  .vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
+@media (max-width:360px){.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
-<body>
-<main>
-  <h1>Channel<b>Ranks</b></h1>
-  <p class="say">Subscriber counts, growth and rankings for gaming YouTubers, one game at a time.</p>
-  <a class="game" href="/geometry-dash/">
-    <img src="/logo-96.png" width="72" height="72" alt="">
-    <span><strong>Geometry Dash</strong><span>2,000+ creators, updated every night</span></span>
-  </a>
-  <ul class="more">
-    <li><a href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Most subscribed</a></li>
-    <li><a href="/geometry-dash/c/">All creators</a></li>
-    <li><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a></li>
-  </ul>
+<body data-night="">
+<header class="wrap head">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#29c2ee"/><path d="M12 15H45" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="47" cy="15" r="6.5" fill="#fff"/><path d="M12 32H33" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="32" r="6.5" fill="#fff"/><path d="M12 49H21" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="23" cy="49" r="6.5" fill="#fff"/></svg>ChannelRanks</a>
+  <button class="theme" type="button" aria-label="Switch between light and dark" title="Switch between light and dark">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <h1>Gaming YouTubers, ranked</h1>
+      <p class="say">We start with Geometry Dash: <span id="count"></span> creators, with new numbers every night.</p>
+      <!-- without the script this opens the tracker with the search filled in -->
+      <form class="find" action="/geometry-dash/" role="search">
+        <label for="q">Find a creator</label>
+        <div class="box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" name="q" type="search" placeholder="Type a channel name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+          <button class="go">Search</button>
+        </div>
+        <ul class="hits" id="hits" role="listbox" aria-label="Creators" hidden></ul>
+        <p class="sr" id="found" role="status"></p>
+      </form>
+      <p class="also"><a href="/geometry-dash/">Open the full ranking</a><a href="/geometry-dash/#suggest">Suggest a channel</a></p>
+    </div>
+
+    <section aria-labelledby="top-h">
+      <div class="part"><h2 id="top-h">Most subscribed in Geometry Dash</h2><p class="when">Numbers from <time id="day"></time></p></div>
+      <div class="ladder"><div class="axis" id="axis" aria-hidden="true"></div><ol id="top"></ol></div>
+      <a class="all" href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">See the top 100</a>
+    </section>
+  </div>
+
+  <section class="band" id="steps-part" aria-labelledby="steps-h">
+    <div class="part"><h2 id="steps-h">Newest subscriber milestones</h2><a class="all" href="/geometry-dash/#milestones">See all milestones</a></div>
+    <ul class="steps" id="steps"></ul>
+  </section>
+
+  <section class="band" id="vids-part" aria-labelledby="vids-h">
+    <div class="part"><h2 id="vids-h">Most watched longform videos this week</h2><a class="all" href="/geometry-dash/#uploads">See all top uploads</a></div>
+    <ul class="vids" id="vids"></ul>
+  </section>
 </main>
+
+<footer class="wrap foot">
+  <nav aria-label="More pages"><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#rankings">Rankings</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a></nav>
+  <p>The numbers come from the YouTube Data API. YouTube rounds subscriber counts.</p>
+  <p>Visits are counted without personal data: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
+</footer>
+
+<script>
+// Everything between here and the lists above comes from two files the tracker makes every night (scripts/site-data.mjs in
+// the geometry-dash repository). What's already in the page is from the day it was published: search engines and the first
+// look use that, then the newest numbers take its place. The page always says which night they're from.
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s), GAME = '/geometry-dash/';
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  // the same number formats as the tracker (scripts/creator-page.mjs)
+  const subs = (n) => n >= 9.995e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 999.5e3 ? (n / 1e6).toFixed(2) + 'M' : n >= 99.95e3 ? Math.round(n / 1e3) + 'K' : n >= 9.995e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : String(n);
+  const short = (n) => { const cut = (x, d) => x.toFixed(d).replace(/\.?0+$/, ''); return n >= 999.5e6 ? cut(n / 1e9, 2) + 'B' : n >= 999.5e3 ? cut(n / 1e6, 2) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n); };
+  const day = (t, o) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...o });
+  const pic = (p, size) => p ? (/^https:/.test(p) ? p : `https://yt3.ggpht.com/${p}=s${size}-c-k-c0x00ffffff-no-rj`) : 'data:,';
+  const page = (x) => GAME + (x.page ? 'c/' + x.page : '?q=' + encodeURIComponent(x.name));
+
+  function draw(d) {
+    const max = d.top[0].subs, step = [5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7].find((s) => max / s < 5) || 1e8, at = [];
+    for (let n = step; n <= max; n += step) at.push(n);
+    $('#count').textContent = d.creators.toLocaleString('en-US');
+    $('#day').textContent = day(d.updatedAt, { year: 'numeric' }); $('#day').dateTime = d.updatedAt.slice(0, 10);
+    $('#axis').innerHTML = [0, ...at].map((n) => `<i style="--at:${(n / max).toFixed(4)}"></i>${n ? `<span style="--at:${(n / max).toFixed(4)}">${short(n)}</span>` : ''}`).join('');
+    const old = new Map([...document.querySelectorAll('#top .bar')].map((b, i) => [i, b.style.getPropertyValue('--w')]));
+    $('#top').innerHTML = d.top.map((c, i) => `<li><a href="${esc(page(c))}"><span class="no">${c.rank}</span><span class="track"><i class="bar" style="--w:${old.get(i) || (c.subs / max).toFixed(4)}"></i><img class="pic" src="${esc(pic(c.pic, 96))}" width="46" height="46" alt=""><span class="who"><b>${esc(c.name)}</b><span title="${c.subs.toLocaleString('en-US')} subscribers">${subs(c.subs)}<span class="sr"> subscribers</span></span></span></span></a></li>`).join('');
+    if (old.size) requestAnimationFrame(() => document.querySelectorAll('#top .bar').forEach((b, i) => b.style.setProperty('--w', (d.top[i].subs / max).toFixed(4))));
+    $('#steps-part').hidden = !d.milestones.length;
+    $('#steps').innerHTML = d.milestones.map((m) => `<li><a href="${esc(page(m))}"><img class="pic" src="${esc(pic(m.pic, 96))}" width="52" height="52" alt="" loading="lazy"><strong>${short(m.subs)}</strong><span class="by"><b>${esc(m.name)}</b><time datetime="${esc(m.day)}">${day(m.day)}</time></span></a></li>`).join('');
+    $('#vids-part').hidden = !d.videos.length;
+    $('#vids').innerHTML = d.videos.map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span class="t">${esc(v.title)}</span></a><p><a href="${esc(page(v))}">${esc(v.name)}</a><span>${short(v.views)} views</span></p></li>`).join('');
+  }
+  const get = (f) => fetch(GAME + 'data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  get('front.json').then((d) => { if (d.updatedAt !== document.body.dataset.night) { draw(d); document.body.dataset.night = d.updatedAt; } }).catch(() => {});
+
+  // ── search ──
+  const q = $('#q'), hits = $('#hits'), found = $('#found');
+  const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const tight = (s) => s.replace(/[^\p{L}\p{N}]+/gu, '');
+  let list = null, asked = null, shown = [], on = -1;
+  const names = () => asked ||= get('names.json').then((d) => { list = d.list.map((x, i) => x && { no: i + 1, name: x[0], page: x[1], subs: x[2], f: flat(x[0]), t: tight(flat(x[0])) }).filter(Boolean); }).catch(() => { asked = null; });
+  // whole names first, then beginnings, then beginnings of a word, then anywhere; the bigger channel first within each
+  function search(text) {
+    const f = flat(text.trim()), t = tight(f), sorted = [[], [], [], []];
+    for (const c of list) {
+      const h = c.f === f || (t && (c.t === t || c.page === t)) ? 0 : c.f.startsWith(f) || (t && c.t.startsWith(t)) ? 1 : c.f.includes(' ' + f) ? 2 : c.f.includes(f) || (t.length > 1 && (c.t.includes(t) || c.page.includes(t))) ? 3 : -1;
+      if (h >= 0) sorted[h].push(c);
+    }
+    return sorted.flat();
+  }
+  const open = (yes) => { hits.hidden = !yes; q.setAttribute('aria-expanded', String(yes)); if (!yes) mark(-1); };
+  function mark(i) {
+    on = i; [...hits.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+    if (i >= 0) q.setAttribute('aria-activedescendant', 'hit' + i); else q.removeAttribute('aria-activedescendant');
+  }
+  function show() {
+    const text = q.value.trim(); if (!text) { shown = []; found.textContent = ''; return open(false); }
+    if (!list) return void names().then(() => { if (list) show(); });
+    const all = search(text); shown = all.slice(0, 7);
+    hits.innerHTML = shown.map((c, i) => `<li role="option" id="hit${i}" aria-selected="false"><span class="no">#${c.no.toLocaleString('en-US')}</span><b>${esc(c.name)}</b><span class="subs">${subs(c.subs)}</span></li>`).join('') || `<li class="none" role="option" aria-disabled="true" aria-selected="false">No creator with that name yet. You can suggest them below.</li>`;
+    found.textContent = all.length ? `${all.length} creator${all.length === 1 ? '' : 's'} found` : 'No creator found';
+    open(true); mark(-1);
+  }
+  const go = (c) => { location.href = page(c); };
+  q.addEventListener('focus', names); q.addEventListener('input', show);
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !hits.hidden) { e.preventDefault(); return open(false); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && shown.length) { e.preventDefault(); if (hits.hidden) return open(true); const n = shown.length + 1; mark((on + 1 + (e.key === 'ArrowDown' ? 1 : n - 1)) % n - 1); }
+  });
+  hits.addEventListener('pointerdown', (e) => e.preventDefault());       // the box keeps the cursor
+  hits.addEventListener('click', (e) => { const i = [...hits.children].indexOf(e.target.closest('li')); if (shown[i]) go(shown[i]); });
+  q.form.addEventListener('focusout', (e) => { if (!q.form.contains(e.relatedTarget)) open(false); });
+  // Enter: the marked one, or the only one, or the one called exactly that. Otherwise the tracker shows everyone who fits.
+  q.form.addEventListener('submit', (e) => {
+    if (!q.value.trim()) { e.preventDefault(); return q.focus(); }
+    const f = flat(q.value.trim()), c = on >= 0 ? shown[on] : list && shown.length ? (shown.length === 1 || shown[0].f === f ? shown[0] : null) : null;
+    if (c) { e.preventDefault(); go(c); }
+  });
+
+  $('.theme').addEventListener('click', () => {
+    const light = document.documentElement.dataset.theme !== 'light';
+    if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+    $('[name=theme-color]').content = light ? '#f3f6fa' : '#060a10';
+    try { localStorage.setItem('gd-theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+<script defer src="/geometry-dash/js/visits.js" data-page="front page"></script>
 </body>
 </html>
