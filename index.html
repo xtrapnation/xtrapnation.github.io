@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChannelRanks: gaming YouTubers ranked by subscribers</title>
-<meta name="description" content="Find any Geometry Dash creator and see where they rank:  channels with subscribers, views and uploads, updated every night.">
+<meta name="description" content="Find any Geometry Dash or Gorilla Tag creator and see where they rank:  channels with subscribers, views and uploads, updated every night.">
 <link rel="canonical" href="https://channelranks.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#060a10">
 <meta property="og:site_name" content="ChannelRanks">
 <meta property="og:title" content="ChannelRanks: gaming YouTubers, ranked">
-<meta property="og:description" content="Find any Geometry Dash creator and see where they rank.  channels, updated every night.">
+<meta property="og:description" content="Find any Geometry Dash or Gorilla Tag creator and see where they rank.  channels, updated every night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://channelranks.com/">
 <meta property="og:image" content="https://channelranks.com/share.png">
@@ -43,6 +43,11 @@
   --accent:#29c2ee;--link:#6ad8f7;--ink:#03202b;--tail:rgba(41,194,238,.1);--tip:rgba(41,194,238,.72);--shadow:0 24px 64px rgba(0,0,0,.55)}
 :root[data-theme=light]{color-scheme:light;--bg:#f3f6fa;--surface:#fff;--surface-2:#eaf0f6;--line:rgba(15,40,70,.12);--line-2:rgba(15,40,70,.24);--text:#0d1726;--text-2:#3c4b61;--muted:#5d6c82;
   --accent:#066c91;--link:#066c91;--ink:#fff;--tail:rgba(6,108,145,.1);--tip:rgba(6,108,145,.66);--shadow:0 24px 64px rgba(15,40,70,.18)}
+
+/* each game keeps the colour its own tracker has */
+[data-in=gt]{--accent:#ff8a3d;--link:#ffb27d;--tail:rgba(255,138,61,.1);--tip:rgba(255,138,61,.74)}
+:root[data-theme=light] [data-in=gt]{--accent:#a83a00;--link:#a83a00;--tail:rgba(168,58,0,.1);--tip:rgba(168,58,0,.66)}
+body:not([data-game=gt]) [data-in=gt],body[data-game=gt] [data-in=gd]{display:none}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -79,8 +84,9 @@ h1{font-size:clamp(38px,5.1vw,62px);line-height:1.04;font-weight:800;letter-spac
 .go{height:46px;padding:0 20px;border:0;border-radius:11px;background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
 .go:hover{filter:brightness(1.08)}
 .hits{position:absolute;z-index:5;top:calc(100% + 8px);left:0;right:0;padding:6px;border:1px solid var(--line-2);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
-.hits li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 12px;border-radius:10px;cursor:pointer}
+.hits li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:0 12px;align-items:baseline;padding:11px 12px;border-radius:10px;cursor:pointer}
 .hits li[aria-selected=true],.hits li[role=option]:hover{background:var(--surface-2)}
+.hits small{color:var(--muted);font-size:13px;white-space:nowrap}
 .hits .no{color:var(--muted);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .hits b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hits .subs{color:var(--text-2);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -88,6 +94,16 @@ h1{font-size:clamp(38px,5.1vw,62px);line-height:1.04;font-weight:800;letter-spac
 .also{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-size:15px;font-weight:600}
 .also a,.all{font-size:15px;font-weight:600;color:var(--link);display:inline-block;padding:8px 0}
 .also a:hover,.all:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ── which game the lists are about ── */
+.games{display:inline-flex;gap:4px;margin:0 0 24px;padding:4px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}
+.games button{display:flex;align-items:center;gap:9px;height:44px;padding:0 18px;border:0;border-radius:10px;background:none;color:var(--text-2);font-size:15px;font-weight:650;cursor:pointer;white-space:nowrap}
+.games button:hover{color:var(--text)}
+.games button[aria-pressed=true]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.games i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.games [data-game=gt] i{background:#ff8a3d}
+:root[data-theme=light] .games [data-game=gt] i{background:#a83a00}
+.more{display:flex;flex-wrap:wrap;gap:0 24px}
 
 .part{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;margin-bottom:18px}
 h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
@@ -129,7 +145,10 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 .vids p span{padding:5px 0}
 
 .foot{color:var(--muted);font-size:14px}
-.foot nav{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:14px}
+.foot::before{content:'';display:block;border-top:1px solid var(--line);margin-bottom:20px}
+.foot nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}
+.foot nav b{min-width:112px;color:var(--text);font-weight:700}
+.foot nav+p{margin-top:14px}
 .foot nav a{color:var(--text-2);font-weight:600;padding:9px 0}
 .foot p+p{margin-top:4px;padding-bottom:44px}
 .foot p a{display:inline-block;padding:2px 0;color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
@@ -138,12 +157,13 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 @media (max-width:560px){.wrap{padding:0 18px}.head{height:64px}.hero{padding:20px 0 48px;gap:44px}.say{font-size:17px;margin-top:16px}.find{margin-top:26px}
   .ladder{--room:152px;--pic:40px;--no:32px}.ladder a{height:54px}.who{margin-left:5px}.who b{font-size:15px}.who span{font-size:14px}
   .band{padding:40px 0 44px}.steps{gap:24px 16px}.steps a{gap:0 11px}.steps .pic{width:42px;height:42px}.steps strong{font-size:20px}.steps .by{flex-direction:column;gap:0;font-size:13px}
-  .vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
+  .games{display:flex;margin-bottom:22px}.games button{flex:1;justify-content:center;padding:0 8px}.hits li{grid-template-columns:52px minmax(0,1fr) auto}.hits small{grid-area:2/2}.foot nav b{flex-basis:100%}.foot nav+nav{margin-top:14px}.vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
 @media (max-width:360px){.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
+<noscript><style>.games{display:none}body [data-in]{display:block!important}</style></noscript>
 </head>
-<body data-night="">
+<body data-game="gd">
 <header class="wrap head">
   <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#29c2ee"/><path d="M12 15H45" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="47" cy="15" r="6.5" fill="#fff"/><path d="M12 32H33" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="32" r="6.5" fill="#fff"/><path d="M12 49H21" stroke="#03202b" stroke-width="7" stroke-linecap="round"/><circle cx="23" cy="49" r="6.5" fill="#fff"/></svg>ChannelRanks</a>
   <button class="theme" type="button" aria-label="Switch between light and dark" title="Switch between light and dark">
@@ -156,8 +176,8 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   <div class="hero">
     <div class="intro">
       <h1>Gaming YouTubers, ranked</h1>
-      <p class="say">We start with Geometry Dash: <span id="count"></span> creators, with new numbers every night.</p>
-      <!-- without the script this opens the tracker with the search filled in -->
+      <p class="say" id="say">Geometry Dash and Gorilla Tag: <span id="count"></span> creators, with new numbers every night.</p>
+      <!-- without the script this opens the Geometry Dash tracker with the search filled in -->
       <form class="find" action="/geometry-dash/" role="search">
         <label for="q">Find a creator</label>
         <div class="box">
@@ -168,71 +188,117 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
         <ul class="hits" id="hits" role="listbox" aria-label="Creators" hidden></ul>
         <p class="sr" id="found" role="status"></p>
       </form>
-      <p class="also"><a href="/geometry-dash/">Open the full ranking</a><a href="/geometry-dash/#suggest">Suggest a channel</a></p>
+      <p class="also"><a href="/geometry-dash/">Geometry Dash ranking</a><a href="/gorilla-tag/" data-needs="gt">Gorilla Tag ranking</a></p>
     </div>
 
-    <section aria-labelledby="top-h">
-      <div class="part"><h2 id="top-h">Most subscribed in Geometry Dash</h2><p class="when">Numbers from <time id="day"></time></p></div>
-      <div class="ladder"><div class="axis" id="axis" aria-hidden="true"></div><ol id="top"></ol></div>
-      <a class="all" href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">See the top 100</a>
-    </section>
+    <div>
+      <div class="games" role="group" aria-label="Game"><button type="button" data-game="gd" aria-pressed="true"><i></i>Geometry Dash</button><button type="button" data-game="gt" aria-pressed="false" data-needs="gt"><i></i>Gorilla Tag</button></div>
+      <section data-in="gd" id="gd" aria-labelledby="gd-top-h" data-night="" data-creators="">
+        <div class="part"><h2 id="gd-top-h">Most subscribed in Geometry Dash</h2><p class="when">Numbers from <time id="gd-day"></time></p></div>
+        <div class="ladder"><div class="axis" id="gd-axis" aria-hidden="true"></div><ol id="gd-top"></ol></div>
+        <p class="more"><a class="all" href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">See the top 100</a><a class="all" href="/geometry-dash/#suggest">Suggest a channel</a></p>
+      </section>
+      <section data-in="gt" id="gt" aria-labelledby="gt-top-h" data-night="" data-creators="">
+        <div class="part"><h2 id="gt-top-h">Most subscribed in Gorilla Tag</h2><p class="when">Numbers from <time id="gt-day"></time></p></div>
+        <div class="ladder"><div class="axis" id="gt-axis" aria-hidden="true"></div><ol id="gt-top"></ol></div>
+        <p class="more"><a class="all" href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">See the top 100</a><a class="all" href="/gorilla-tag/#suggest">Suggest a channel</a></p>
+      </section>
+    </div>
   </div>
 
-  <section class="band" id="steps-part" aria-labelledby="steps-h">
-    <div class="part"><h2 id="steps-h">Newest subscriber milestones</h2><a class="all" href="/geometry-dash/#milestones">See all milestones</a></div>
-    <ul class="steps" id="steps"></ul>
+  <section class="band" data-in="gd" id="gd-steps-part" aria-labelledby="gd-steps-h">
+    <div class="part"><h2 id="gd-steps-h">Newest Geometry Dash milestones</h2><a class="all" href="/geometry-dash/#milestones">See all milestones</a></div>
+    <ul class="steps" id="gd-steps"></ul>
   </section>
-
-  <section class="band" id="vids-part" aria-labelledby="vids-h">
-    <div class="part"><h2 id="vids-h">Most watched longform videos this week</h2><a class="all" href="/geometry-dash/#uploads">See all top uploads</a></div>
-    <ul class="vids" id="vids"></ul>
+  <section class="band" data-in="gd" id="gd-vids-part" aria-labelledby="gd-vids-h">
+    <div class="part"><h2 id="gd-vids-h">Most watched longform Geometry Dash videos this week</h2><a class="all" href="/geometry-dash/#uploads">See all top uploads</a></div>
+    <ul class="vids" id="gd-vids"></ul>
+  </section>
+  <section class="band" data-in="gt" id="gt-steps-part" aria-labelledby="gt-steps-h">
+    <div class="part"><h2 id="gt-steps-h">Newest Gorilla Tag milestones</h2><a class="all" href="/gorilla-tag/#milestones">See all milestones</a></div>
+    <ul class="steps" id="gt-steps"></ul>
+  </section>
+  <section class="band" data-in="gt" id="gt-vids-part" aria-labelledby="gt-vids-h">
+    <div class="part"><h2 id="gt-vids-h">Most watched longform Gorilla Tag videos this week</h2><a class="all" href="/gorilla-tag/#uploads">See all top uploads</a></div>
+    <ul class="vids" id="gt-vids"></ul>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <nav aria-label="More pages"><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#rankings">Rankings</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a></nav>
+  <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#rankings">Rankings</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a></nav>
+  <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#rankings">Rankings</a><a href="/gorilla-tag/#compare">Compare creators</a><a href="/gorilla-tag/es/youtubers-de-gorilla-tag/" hreflang="es" lang="es">En español</a></nav>
   <p>The numbers come from the YouTube Data API. YouTube rounds subscriber counts.</p>
   <p>Visits are counted without personal data: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
 </footer>
 
 <script>
-// Everything between here and the lists above comes from two files the tracker makes every night (scripts/site-data.mjs in
-// the geometry-dash repository). What's already in the page is from the day it was published: search engines and the first
-// look use that, then the newest numbers take its place. The page always says which night they're from.
+// Everything between here and the lists above comes from two files each tracker makes every night (scripts/site-data.mjs in
+// the geometry-dash and gorilla-tag repositories). What's already in the page is from the day it was published: search
+// engines and the first look use that, then the newest numbers take its place. The page always says which night they're from.
+// One more game: a line in GAMES, its parts above (copy the ones with "gt"), its colour in the styles, robots.txt.
 (() => {
   'use strict';
-  const $ = (s) => document.querySelector(s), GAME = '/geometry-dash/';
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const GAMES = [{ id: 'gd', name: 'Geometry Dash', path: '/geometry-dash/' }, { id: 'gt', name: 'Gorilla Tag', path: '/gorilla-tag/' }];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   // the same number formats as the tracker (scripts/creator-page.mjs)
   const subs = (n) => n >= 9.995e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 999.5e3 ? (n / 1e6).toFixed(2) + 'M' : n >= 99.95e3 ? Math.round(n / 1e3) + 'K' : n >= 9.995e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : String(n);
   const short = (n) => { const cut = (x, d) => x.toFixed(d).replace(/\.?0+$/, ''); return n >= 999.5e6 ? cut(n / 1e9, 2) + 'B' : n >= 999.5e3 ? cut(n / 1e6, 2) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n); };
   const day = (t, o) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...o });
   const pic = (p, size) => p ? (/^https:/.test(p) ? p : `https://yt3.ggpht.com/${p}=s${size}-c-k-c0x00ffffff-no-rj`) : 'data:,';
-  const page = (x) => GAME + (x.page ? 'c/' + x.page : '?q=' + encodeURIComponent(x.name));
+  const page = (g, x) => g.path + (x.page ? 'c/' + x.page : '?q=' + encodeURIComponent(x.name));
 
-  function draw(d) {
+  function draw(g, d) {
+    const part = (name) => $(`#${g.id}-${name}`);
     const max = d.top[0].subs, step = [5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7].find((s) => max / s < 5) || 1e8, at = [];
     for (let n = step; n <= max; n += step) at.push(n);
-    $('#count').textContent = d.creators.toLocaleString('en-US');
-    $('#day').textContent = day(d.updatedAt, { year: 'numeric' }); $('#day').dateTime = d.updatedAt.slice(0, 10);
-    $('#axis').innerHTML = [0, ...at].map((n) => `<i style="--at:${(n / max).toFixed(4)}"></i>${n ? `<span style="--at:${(n / max).toFixed(4)}">${short(n)}</span>` : ''}`).join('');
-    const old = new Map([...document.querySelectorAll('#top .bar')].map((b, i) => [i, b.style.getPropertyValue('--w')]));
-    $('#top').innerHTML = d.top.map((c, i) => `<li><a href="${esc(page(c))}"><span class="no">${c.rank}</span><span class="track"><i class="bar" style="--w:${old.get(i) || (c.subs / max).toFixed(4)}"></i><img class="pic" src="${esc(pic(c.pic, 96))}" width="46" height="46" alt=""><span class="who"><b>${esc(c.name)}</b><span title="${c.subs.toLocaleString('en-US')} subscribers">${subs(c.subs)}<span class="sr"> subscribers</span></span></span></span></a></li>`).join('');
-    if (old.size) requestAnimationFrame(() => document.querySelectorAll('#top .bar').forEach((b, i) => b.style.setProperty('--w', (d.top[i].subs / max).toFixed(4))));
-    $('#steps-part').hidden = !d.milestones.length;
-    $('#steps').innerHTML = d.milestones.map((m) => `<li><a href="${esc(page(m))}"><img class="pic" src="${esc(pic(m.pic, 96))}" width="52" height="52" alt="" loading="lazy"><strong>${short(m.subs)}</strong><span class="by"><b>${esc(m.name)}</b><time datetime="${esc(m.day)}">${day(m.day)}</time></span></a></li>`).join('');
-    $('#vids-part').hidden = !d.videos.length;
-    $('#vids').innerHTML = d.videos.map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span class="t">${esc(v.title)}</span></a><p><a href="${esc(page(v))}">${esc(v.name)}</a><span>${short(v.views)} views</span></p></li>`).join('');
+    g.creators = d.creators; g.night = d.updatedAt;
+    part('day').textContent = day(d.updatedAt, { year: 'numeric' }); part('day').dateTime = d.updatedAt.slice(0, 10);
+    part('axis').innerHTML = [0, ...at].map((n) => `<i style="--at:${(n / max).toFixed(4)}"></i>${n ? `<span style="--at:${(n / max).toFixed(4)}">${short(n)}</span>` : ''}`).join('');
+    const old = new Map([...part('top').querySelectorAll('.bar')].map((b, i) => [i, b.style.getPropertyValue('--w')]));
+    part('top').innerHTML = d.top.map((c, i) => `<li><a href="${esc(page(g, c))}"><span class="no">${c.rank}</span><span class="track"><i class="bar" style="--w:${old.get(i) || (c.subs / max).toFixed(4)}"></i><img class="pic" src="${esc(pic(c.pic, 96))}" width="46" height="46" alt=""${g.id === 'gd' ? '' : ' loading="lazy"'}><span class="who"><b>${esc(c.name)}</b><span title="${c.subs.toLocaleString('en-US')} subscribers">${subs(c.subs)}<span class="sr"> subscribers</span></span></span></span></a></li>`).join('');
+    if (old.size) requestAnimationFrame(() => part('top').querySelectorAll('.bar').forEach((b, i) => b.style.setProperty('--w', (d.top[i].subs / max).toFixed(4))));
+    part('steps-part').hidden = !d.milestones.length;
+    part('steps').innerHTML = d.milestones.map((m) => `<li><a href="${esc(page(g, m))}"><img class="pic" src="${esc(pic(m.pic, 96))}" width="52" height="52" alt="" loading="lazy"><strong>${short(m.subs)}</strong><span class="by"><b>${esc(m.name)}</b><time datetime="${esc(m.day)}">${day(m.day)}</time></span></a></li>`).join('');
+    part('vids-part').hidden = !d.videos.length;
+    part('vids').innerHTML = d.videos.map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span class="t">${esc(v.title)}</span></a><p><a href="${esc(page(g, v))}">${esc(v.name)}</a><span>${short(v.views)} views</span></p></li>`).join('');
   }
-  const get = (f) => fetch(GAME + 'data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  get('front.json').then((d) => { if (d.updatedAt !== document.body.dataset.night) { draw(d); document.body.dataset.night = d.updatedAt; } }).catch(() => {});
+  // the number of creators, and everything that only makes sense once a game has its lists
+  function total() {
+    const up = GAMES.filter((g) => g.creators);
+    $('#say').firstChild.textContent = up.map((g) => g.name).join(' and ') + ': ';
+    $('#count').textContent = up.reduce((n, g) => n + g.creators, 0).toLocaleString('en-US');
+    for (const el of $$('[data-needs]')) el.hidden = !up.some((g) => g.id === el.dataset.needs);
+    $('.games').hidden = up.length < 2;
+  }
+  const get = (g, f) => fetch(g.path + 'data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  for (const g of GAMES) { const el = $('#' + g.id); g.night = el.dataset.night; g.creators = Number(el.dataset.creators) || 0; }
+  total();
+
+  // ── the switch: the address remembers the game (#gorilla-tag), so Back and a shared link show the same lists ──
+  let game = GAMES[0];
+  function choose(g) {
+    game = g; document.body.dataset.game = g.id;
+    for (const b of $$('.games button')) b.setAttribute('aria-pressed', String(b.dataset.game === g.id));
+  }
+  const fromLink = () => GAMES.find((g) => g.creators && '#' + g.path.slice(1, -1) === location.hash);
+  choose(fromLink() || game);
+  addEventListener('hashchange', () => choose(fromLink() || GAMES[0]));
+  $('.games').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    choose(GAMES.find((g) => g.id === b.dataset.game));
+    history.replaceState(null, '', game === GAMES[0] ? location.pathname + location.search : '#' + game.path.slice(1, -1));
+  });
+  for (const g of GAMES) get(g, 'front.json').then((d) => { if (d.updatedAt !== g.night && d.top.length) { draw(g, d); total(); if (fromLink() === g) choose(g); } }).catch(() => {});
 
   // ── search ──
   const q = $('#q'), hits = $('#hits'), found = $('#found');
   const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const tight = (s) => s.replace(/[^\p{L}\p{N}]+/gu, '');
-  let list = null, asked = null, shown = [], on = -1;
-  const names = () => asked ||= get('names.json').then((d) => { list = d.list.map((x, i) => x && { no: i + 1, name: x[0], page: x[1], subs: x[2], f: flat(x[0]), t: tight(flat(x[0])) }).filter(Boolean); }).catch(() => { asked = null; });
+  let list = null, asked = null, several = false, shown = [], on = -1;
+  // everybody of every game in one list, the biggest first; a game whose list can't be read is left out
+  const names = () => asked ||= Promise.all(GAMES.map((g) => get(g, 'names.json').then((d) => d.list.map((x, i) => x && { g, no: i + 1, name: x[0], page: x[1], subs: x[2], f: flat(x[0]), t: tight(flat(x[0])) }).filter(Boolean)).catch(() => null)))
+    .then((all) => { const got = all.filter((l) => l?.length); if (!got.length) { asked = null; return; } several = got.length > 1; list = got.flat().sort((a, b) => b.subs - a.subs); });
   // whole names first, then beginnings, then beginnings of a word, then anywhere; the bigger channel first within each
   function search(text) {
     const f = flat(text.trim()), t = tight(f), sorted = [[], [], [], []];
@@ -251,11 +317,11 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
     const text = q.value.trim(); if (!text) { shown = []; found.textContent = ''; return open(false); }
     if (!list) return void names().then(() => { if (list) show(); });
     const all = search(text); shown = all.slice(0, 7);
-    hits.innerHTML = shown.map((c, i) => `<li role="option" id="hit${i}" aria-selected="false"><span class="no">#${c.no.toLocaleString('en-US')}</span><b>${esc(c.name)}</b><span class="subs">${subs(c.subs)}</span></li>`).join('') || `<li class="none" role="option" aria-disabled="true" aria-selected="false">No creator with that name yet. You can suggest them below.</li>`;
+    hits.innerHTML = shown.map((c, i) => `<li role="option" id="hit${i}" aria-selected="false"><span class="no">#${c.no.toLocaleString('en-US')}</span><b>${esc(c.name)}</b>${several ? `<small>${c.g.name}</small>` : ''}<span class="subs">${subs(c.subs)}</span></li>`).join('') || `<li class="none" role="option" aria-disabled="true" aria-selected="false">No creator with that name yet. “Suggest a channel” adds them.</li>`;
     found.textContent = all.length ? `${all.length} creator${all.length === 1 ? '' : 's'} found` : 'No creator found';
     open(true); mark(-1);
   }
-  const go = (c) => { location.href = page(c); };
+  const go = (c) => { location.href = page(c.g, c); };
   q.addEventListener('focus', names); q.addEventListener('input', show);
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !hits.hidden) { e.preventDefault(); return open(false); }
@@ -264,11 +330,14 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   hits.addEventListener('pointerdown', (e) => e.preventDefault());       // the box keeps the cursor
   hits.addEventListener('click', (e) => { const i = [...hits.children].indexOf(e.target.closest('li')); if (shown[i]) go(shown[i]); });
   q.form.addEventListener('focusout', (e) => { if (!q.form.contains(e.relatedTarget)) open(false); });
-  // Enter: the marked one, or the only one, or the one called exactly that. Otherwise the tracker shows everyone who fits.
+  // Enter: the marked one, or the only one, or the one called exactly that. Otherwise a tracker shows everyone who fits:
+  // the one whose lists are open, or the other one if only that has them.
   q.form.addEventListener('submit', (e) => {
     if (!q.value.trim()) { e.preventDefault(); return q.focus(); }
     const f = flat(q.value.trim()), c = on >= 0 ? shown[on] : list && shown.length ? (shown.length === 1 || shown[0].f === f ? shown[0] : null) : null;
-    if (c) { e.preventDefault(); go(c); }
+    if (c) { e.preventDefault(); return go(c); }
+    const all = list ? search(q.value) : [];
+    q.form.action = (all.length && !all.some((x) => x.g === game) ? all[0].g : game).path;
   });
 
   $('.theme').addEventListener('click', () => {

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://channelranks.com/geometry-dash/sitemap.xml
+Sitemap: https://channelranks.com/gorilla-tag/sitemap.xml
