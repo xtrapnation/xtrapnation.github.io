@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChannelRanks: gaming YouTubers ranked by subscribers</title>
-<meta name="description" content="Find any Geometry Dash or Gorilla Tag creator and see where they rank:  channels with subscribers, views and uploads, updated every night.">
+<title>Geometry Dash &amp; Gorilla Tag YouTubers ranked | ChannelRanks</title>
+<meta name="description" content="Who has the most subscribers in Geometry Dash and Gorilla Tag? Search  YouTubers and see their rank, subscribers, views and uploads, updated every night.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://channelranks.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060a10">
 <meta property="og:site_name" content="ChannelRanks">
-<meta property="og:title" content="ChannelRanks: gaming YouTubers, ranked">
+<meta property="og:title" content="Geometry Dash and Gorilla Tag YouTubers, ranked">
 <meta property="og:description" content="Find any Geometry Dash or Gorilla Tag creator and see where they rank.  channels, updated every night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://channelranks.com/">
 <meta property="og:image" content="https://channelranks.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChannelRanks: gaming YouTubers, ranked">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"ChannelRanks","alternateName":"channelranks.com","url":"https://channelranks.com/"}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://channelranks.com/#website","name":"ChannelRanks","alternateName":"channelranks.com","url":"https://channelranks.com/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://channelranks.com/#org","name":"ChannelRanks","url":"https://channelranks.com/","logo":"https://channelranks.com/apple-touch-icon.png"}}
 </script>
 <!-- the same setting as in the tracker: whoever picked light there gets light here -->
 <script>try{if(localStorage.getItem('gd-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('[name=theme-color]').content='#f3f6fa'}}catch(e){}</script>
@@ -71,7 +74,7 @@ ol,ul{list-style:none}
 /* ── the opening: find someone on the left, the ten biggest on the right ── */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;padding:44px 0 88px;align-items:start}
 .intro{align-self:center;padding-bottom:56px}
-h1{font-size:clamp(38px,5.1vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
 .say{margin-top:20px;color:var(--text-2);font-size:18px;max-width:440px}
 .find{position:relative;margin-top:34px}
 .find label{display:block;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--text-2)}
@@ -158,7 +161,8 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   .ladder{--room:152px;--pic:40px;--no:32px}.ladder a{height:54px}.who{margin-left:5px}.who b{font-size:15px}.who span{font-size:14px}
   .band{padding:40px 0 44px}.steps{gap:24px 16px}.steps a{gap:0 11px}.steps .pic{width:42px;height:42px}.steps strong{font-size:20px}.steps .by{flex-direction:column;gap:0;font-size:13px}
   .games{display:flex;margin-bottom:22px}.games button{flex:1;justify-content:center;padding:0 8px}.hits li{grid-template-columns:52px minmax(0,1fr) auto}.hits small{grid-area:2/2}.foot nav b{flex-basis:100%}.foot nav+nav{margin-top:14px}.vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
-@media (max-width:360px){.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 14px}}
+@media (max-width:360px){.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 11px}.box{padding-left:12px;gap:8px}.box input{font-size:16px}
+  .hits li{grid-template-columns:46px minmax(0,1fr) auto;gap:0 8px;padding:11px 8px}.hits b{white-space:normal;overflow-wrap:anywhere}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 <noscript><style>.games{display:none}body [data-in]{display:block!important}</style></noscript>
@@ -175,20 +179,20 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 <main class="wrap">
   <div class="hero">
     <div class="intro">
-      <h1>Gaming YouTubers, ranked</h1>
-      <p class="say" id="say">Geometry Dash and Gorilla Tag: <span id="count"></span> creators, with new numbers every night.</p>
+      <h1>Geometry Dash and Gorilla Tag YouTubers, ranked</h1>
+      <p class="say" id="say">Subscribers, views and uploads of <span id="count"></span> creators, with new numbers every night.</p>
       <!-- without the script this opens the Geometry Dash tracker with the search filled in -->
       <form class="find" action="/geometry-dash/" role="search">
         <label for="q">Find a creator</label>
         <div class="box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="q" name="q" type="search" placeholder="Type a channel name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+          <input id="q" name="q" type="search" placeholder="Channel name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
           <button class="go">Search</button>
         </div>
         <ul class="hits" id="hits" role="listbox" aria-label="Creators" hidden></ul>
         <p class="sr" id="found" role="status"></p>
       </form>
-      <p class="also"><a href="/geometry-dash/">Geometry Dash ranking</a><a href="/gorilla-tag/" data-needs="gt">Gorilla Tag ranking</a></p>
+      <p class="also"><a href="/geometry-dash/">All Geometry Dash YouTubers</a><a href="/gorilla-tag/" data-needs="gt">All Gorilla Tag YouTubers</a></p>
     </div>
 
     <div>
@@ -196,12 +200,12 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
       <section data-in="gd" id="gd" aria-labelledby="gd-top-h" data-night="" data-creators="">
         <div class="part"><h2 id="gd-top-h">Most subscribed in Geometry Dash</h2><p class="when">Numbers from <time id="gd-day"></time></p></div>
         <div class="ladder"><div class="axis" id="gd-axis" aria-hidden="true"></div><ol id="gd-top"></ol></div>
-        <p class="more"><a class="all" href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">See the top 100</a><a class="all" href="/geometry-dash/#suggest">Suggest a channel</a></p>
+        <p class="more"><a class="all" href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Top 100 Geometry Dash YouTubers</a><a class="all" href="/geometry-dash/#suggest">Suggest a channel</a></p>
       </section>
       <section data-in="gt" id="gt" aria-labelledby="gt-top-h" data-night="" data-creators="">
         <div class="part"><h2 id="gt-top-h">Most subscribed in Gorilla Tag</h2><p class="when">Numbers from <time id="gt-day"></time></p></div>
         <div class="ladder"><div class="axis" id="gt-axis" aria-hidden="true"></div><ol id="gt-top"></ol></div>
-        <p class="more"><a class="all" href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">See the top 100</a><a class="all" href="/gorilla-tag/#suggest">Suggest a channel</a></p>
+        <p class="more"><a class="all" href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Top 100 Gorilla Tag YouTubers</a><a class="all" href="/gorilla-tag/#suggest">Suggest a channel</a></p>
       </section>
     </div>
   </div>
@@ -225,17 +229,19 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 </main>
 
 <footer class="wrap foot">
-  <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#rankings">Rankings</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a></nav>
-  <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#rankings">Rankings</a><a href="/gorilla-tag/#compare">Compare creators</a><a href="/gorilla-tag/es/youtubers-de-gorilla-tag/" hreflang="es" lang="es">En español</a></nav>
-  <p>The numbers come from the YouTube Data API. YouTube rounds subscriber counts.</p>
+  <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Most subscribed</a><a href="/geometry-dash/geometry-dash-youtubers-to-watch/">YouTubers to watch</a><a href="/geometry-dash/most-viewed-geometry-dash-youtubers/">Most viewed</a><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a><a href="/geometry-dash/ru/youtubery-geometry-dash/" hreflang="ru" lang="ru">На русском</a></nav>
+  <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Most subscribed</a><a href="/gorilla-tag/gorilla-tag-youtubers-to-watch/">YouTubers to watch</a><a href="/gorilla-tag/gilla-youtubers/">Gilla YouTubers</a><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#compare">Compare creators</a></nav>
+  <p>The numbers come from the YouTube Data API. YouTube rounds subscriber counts. <a href="/about/">About ChannelRanks</a></p>
   <p>Visits are counted without personal data: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
 </footer>
 
 <script>
 // Everything between here and the lists above comes from two files each tracker makes every night (scripts/site-data.mjs in
-// the geometry-dash and gorilla-tag repositories). What's already in the page is from the day it was published: search
-// engines and the first look use that, then the newest numbers take its place. The page always says which night they're from.
-// One more game: a line in GAMES, its parts above (copy the ones with "gt"), its colour in the styles, robots.txt.
+// the geometry-dash and gorilla-tag repositories). What's already in the page is written by tools/refresh.mjs every night,
+// with the functions below: search engines, visitors without scripts and the first look use that, and newer numbers take its
+// place. The page always says which night they're from.
+// One more game: a line in GAMES (here and in tools/refresh.mjs), its parts above (copy the ones with "gt"), its colour in
+// the styles, robots.txt.
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -266,7 +272,6 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   // the number of creators, and everything that only makes sense once a game has its lists
   function total() {
     const up = GAMES.filter((g) => g.creators);
-    $('#say').firstChild.textContent = up.map((g) => g.name).join(' and ') + ': ';
     $('#count').textContent = up.reduce((n, g) => n + g.creators, 0).toLocaleString('en-US');
     for (const el of $$('[data-needs]')) el.hidden = !up.some((g) => g.id === el.dataset.needs);
     $('.games').hidden = up.length < 2;
@@ -289,7 +294,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
     choose(GAMES.find((g) => g.id === b.dataset.game));
     history.replaceState(null, '', game === GAMES[0] ? location.pathname + location.search : '#' + game.path.slice(1, -1));
   });
-  for (const g of GAMES) get(g, 'front.json').then((d) => { if (d.updatedAt !== g.night && d.top.length) { draw(g, d); total(); if (fromLink() === g) choose(g); } }).catch(() => {});
+  for (const g of GAMES) get(g, 'front.json').then((d) => { if (d.updatedAt > g.night && d.top.length) { draw(g, d); total(); if (fromLink() === g) choose(g); } }).catch(() => {});
 
   // ── search ──
   const q = $('#q'), hits = $('#hits'), found = $('#found');
