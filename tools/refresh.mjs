@@ -5,14 +5,16 @@
 //   node tools/refresh.mjs                                      from the two public repositories (the nightly workflow)
 //   node tools/refresh.mjs ../geometry-dash ../gorilla-tag      from folders on this computer
 //
-// All or nothing: if anything about the data isn't right (missing, incomplete, days old, older than what the page has),
-// it says what and stops, and the page stays as it is. Nothing newer than the page: nothing is written.
+// If anything about a game's data isn't right (missing, incomplete, days old, older than what the page has), that game
+// stays as it is in the page, the other one is still written, and it says what was wrong at the end. Numbers that
+// couldn't be renewed for 25 days are taken out: YouTube's rules allow 30. Nothing newer than the page: nothing is written.
 
 import fs from 'node:fs';
 
 const GAMES = [{ id: 'gd', repo: 'geometry-dash' }, { id: 'gt', repo: 'gorilla-tag' }];
 const FILE = new URL('../index.html', import.meta.url), folders = process.argv.slice(2);
 const HOUR = 36e5, MAX_AGE = 72 * HOUR;       // a tracker that missed one or two nights is fine, longer isn't
+const TOO_OLD = 25 * 24 * HOUR;               // numbers in the page that are older than this are taken out
 const MIN_LEFT = 0.8;                         // fewer creators than this part of what the page has now: a broken list
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,8 +52,8 @@ function problem(d, now) {
 async function refresh() {
   if (folders.length && folders.length !== GAMES.length) throw new Error(`give a folder for each tracker (${GAMES.map((g) => g.repo).join(', ')}), or none`);
   const before = fs.readFileSync(FILE, 'utf8');
-  // the page's own functions, up to where it starts working with the page
-  const from = before.indexOf('  const esc = (s)'), to = before.indexOf('  // the number of creators, and everything');
+  // the page's own functions, up to where it starts working with the page (the last match: a name in the lists could say the same)
+  const from = before.lastIndexOf('  const esc = (s)'), to = before.lastIndexOf('  // the number of creators, and everything');
   if (from < 0 || to < from) throw new Error("the page's script has changed: its functions can't be found (see refresh.mjs)");
   const parts = {};                                                 // element id → what draw() put in it
   const part = (id) => parts[id] ||= { dateTime: '', innerHTML: '', querySelectorAll: () => [] };
@@ -65,13 +67,24 @@ async function refresh() {
     let why;
     try { g.data = await read(g, folders[i]); why = problem(g.data, { night: now[1], creators: Number(now[2]) }); }
     catch (e) { why = `it can't be read (${e.code || e.cause?.code || (e instanceof SyntaxError ? 'not proper JSON' : e.message)})`; }
-    if (why) wrong.push(`${g.repo}/data/front.json: ${why}`);
+    g.creators = why ? Number(now[2]) : g.data.creators;
+    if (why) { wrong.push(`${g.repo}/data/front.json: ${why}`); g.data = null; g.old = Date.parse(now[1]) < Date.now() - TOO_OLD; }
   }
-  if (wrong.length) throw new Error(wrong.join(' | '));
 
   let html = before;
   const swap = (what, by) => { let n = 0; html = html.replace(what, (...m) => { n++; return by(...m); }); if (n !== 1) throw new Error(`${what} isn't in the page`); };
   for (const g of GAMES) {
+    if (!g.data) {
+      if (!g.old) continue;
+      // names and links stay; the numbers, the bars' lengths, the milestones and the videos go. New data brings them back.
+      swap(new RegExp(`(<div class="axis" id="${g.id}-axis"[^>]*>).*?</div>`), (_, a) => a + '</div>');
+      swap(new RegExp(`(<ol [^>]*id="${g.id}-top">)([^]*?)</ol>`), (_, a, list) => a + list.replace(/style="--w:[\d.]+"/g, 'style="--w:0.1"').replace(/<span title="[\d,]+ subscribers">[^<]*<span class="sr">[^<]*<\/span><\/span>/g, '') + '</ol>');
+      for (const name of ['steps', 'vids']) {
+        swap(new RegExp(`(<ul [^>]*id="${g.id}-${name}">)[^]*?</ul>`), (_, a) => a + '</ul>');
+        swap(new RegExp(`(<section class="band" data-in="${g.id}" id="${g.id}-${name}-part" aria-labelledby="[^"]*")(?: hidden)?>`), (_, a) => a + ' hidden>');
+      }
+      continue;
+    }
     const d = g.data, p = (name) => parts[`${g.id}-${name}`];
     draw({ id: g.id, path: `/${g.repo}/` }, d);
     swap(new RegExp(`(<section data-in="${g.id}" id="${g.id}"[^>]* data-night=")[^"]*(" data-creators=")\\d+`), (_, a, b) => a + d.updatedAt + b + d.creators);
@@ -80,14 +93,14 @@ async function refresh() {
     for (const [name, tag] of [['top', 'ol'], ['steps', 'ul'], ['vids', 'ul']]) swap(new RegExp(`(<${tag} [^>]*id="${g.id}-${name}">)[^]*?</${tag}>`), (_, a) => a + p(name).innerHTML.replaceAll('</li><li>', '</li>\n<li>') + `</${tag}>`);
     for (const name of ['steps', 'vids']) swap(new RegExp(`(<section class="band" data-in="${g.id}" id="${g.id}-${name}-part" aria-labelledby="[^"]*")(?: hidden)?>`), (_, a) => a + (p(name + '-part').hidden ? ' hidden>' : '>'));
   }
-  const all = GAMES.reduce((n, g) => n + g.data.creators, 0).toLocaleString('en-US');
+  const all = GAMES.reduce((n, g) => n + g.creators, 0).toLocaleString('en-US');
   swap(/(<span id="count">)[\d,]+/, (_, a) => a + all);
-  if (html === before) return console.log('Nothing new');
-  fs.writeFileSync(FILE, html);
-  console.log(`index.html has the newest numbers (${all} creators)`);
+  if (html !== before) fs.writeFileSync(FILE, html);
+  if (wrong.length) throw new Error(wrong.join(' | '));
+  console.log(html === before ? 'Nothing new' : `index.html has the newest numbers (${all} creators)`);
 }
 
 refresh().catch((e) => {
-  console.error(`${process.env.GITHUB_ACTIONS ? '::error::' : ''}The front page stays as it is. ${e.message}`);
+  console.error(`${process.env.GITHUB_ACTIONS ? '::error::' : ''}Not everything on the front page could be renewed. ${e.message}`);
   process.exitCode = 1;
 });

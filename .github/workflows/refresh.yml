@@ -31,10 +31,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for try in 1 2 3 4 5; do
-            node tools/refresh.mjs || exit 1
-            if git diff --quiet -- index.html; then exit 0; fi
+            # one game's file isn't right: the other game is still written and pushed, and the run fails at the end so you hear of it
+            failed=0; node tools/refresh.mjs || failed=1
+            if git diff --quiet -- index.html; then exit $failed; fi
             git commit -m "Newest numbers $(TZ=America/Los_Angeles date +%Y-%m-%d)" -- index.html
-            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit $failed; fi
             # Somebody pushed at the same moment: drop this commit, take the page as it is now and write the numbers into that.
             echo "That didn't work (try $try of 5), trying again in a moment"
             git reset --hard HEAD~1

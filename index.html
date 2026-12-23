@@ -192,7 +192,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
         <ul class="hits" id="hits" role="listbox" aria-label="Creators" hidden></ul>
         <p class="sr" id="found" role="status"></p>
       </form>
-      <p class="also"><a href="/geometry-dash/">All Geometry Dash YouTubers</a><a href="/gorilla-tag/" data-needs="gt">All Gorilla Tag YouTubers</a></p>
+      <p class="also"><a href="/geometry-dash/">Geometry Dash ranking</a><a href="/gorilla-tag/" data-needs="gt">Gorilla Tag ranking</a></p>
     </div>
 
     <div>
@@ -231,7 +231,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 <footer class="wrap foot">
   <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Most subscribed</a><a href="/geometry-dash/geometry-dash-youtubers-to-watch/">YouTubers to watch</a><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a><a href="/geometry-dash/ru/youtubery-geometry-dash/" hreflang="ru" lang="ru">На русском</a></nav>
   <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Most subscribed</a><a href="/gorilla-tag/gorilla-tag-youtubers-to-watch/">YouTubers to watch</a><a href="/gorilla-tag/gilla-youtubers/">Gilla YouTubers</a><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#compare">Compare creators</a></nav>
-  <p>The numbers come from the YouTube Data API. YouTube rounds subscriber counts. <a href="/about/">About ChannelRanks</a></p>
+  <p>The numbers come from the YouTube Data API (<a href="https://www.youtube.com/t/terms">YouTube's terms</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a>). YouTube rounds subscriber counts. <a href="/about/">About ChannelRanks</a></p>
   <p>Visits are counted without personal data: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
 </footer>
 
@@ -306,9 +306,9 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
     .then((all) => { const got = all.filter((l) => l?.length); if (!got.length) { asked = null; return; } several = got.length > 1; list = got.flat().sort((a, b) => b.subs - a.subs); });
   // whole names first, then beginnings, then beginnings of a word, then anywhere; the bigger channel first within each
   function search(text) {
-    const f = flat(text.trim()), t = tight(f), sorted = [[], [], [], []];
+    const f = flat(text.trim()), t = tight(f), at = f.replace(/^@/, ''), sorted = [[], [], [], []];
     for (const c of list) {
-      const h = c.f === f || (t && (c.t === t || c.page === t)) ? 0 : c.f.startsWith(f) || (t && c.t.startsWith(t)) ? 1 : c.f.includes(' ' + f) ? 2 : c.f.includes(f) || (t.length > 1 && (c.t.includes(t) || c.page.includes(t))) ? 3 : -1;
+      const h = c.f === f || (t && (c.t === t || c.page === t || c.page === at)) ? 0 : c.f.startsWith(f) || (t && c.t.startsWith(t)) ? 1 : c.f.includes(' ' + f) ? 2 : c.f.includes(f) || (t.length > 1 && (c.t.includes(t) || c.page.includes(t))) ? 3 : -1;
       if (h >= 0) sorted[h].push(c);
     }
     return sorted.flat();
