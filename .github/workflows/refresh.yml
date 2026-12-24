@@ -1,0 +1,48 @@
+name: Newest numbers on the front page
+
+# After the nightly updates of both trackers (07:05 to 08:35 UTC, and 11:05 / 11:35 when a night went wrong). GitHub can start
+# those hours late, so there's one more in the evening. Reads their
+# public files, so it needs no keys, and changes nothing but index.html. Nothing new: no commit.
+on:
+  schedule:
+    - cron: '20 9 * * *'
+    - cron: '20 12 * * *'
+    - cron: '20 17 * * *'
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write            # lets the job commit index.html
+
+concurrency: refresh         # never run two at once
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the branch as it is now, not as it was when the run was asked for
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Write the newest numbers into index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            # one game's file isn't right: the other game is still written and pushed, and the run fails at the end so you hear of it
+            failed=0; node tools/refresh.mjs || failed=1
+            if git diff --quiet -- index.html; then exit $failed; fi
+            git commit -m "Newest numbers $(TZ=America/Los_Angeles date +%Y-%m-%d)" -- index.html
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit $failed; fi
+            # Somebody pushed at the same moment: drop this commit, take the page as it is now and write the numbers into that.
+            echo "That didn't work (try $try of 5), trying again in a moment"
+            git reset --hard HEAD~1
+            sleep $((try * 5))
+            if git fetch origin "$GITHUB_REF_NAME"; then git reset --hard FETCH_HEAD; fi
+          done
+          echo "::error::The newest numbers couldn't be pushed. The next run tries again."
+          exit 1
