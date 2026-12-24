@@ -339,7 +339,8 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   // the one whose lists are open, or the other one if only that has them.
   q.form.addEventListener('submit', (e) => {
     if (!q.value.trim()) { e.preventDefault(); return q.focus(); }
-    const f = flat(q.value.trim()), c = on >= 0 ? shown[on] : list && shown.length ? (shown.length === 1 || shown[0].f === f ? shown[0] : null) : null;
+    const f = flat(q.value.trim()), at = /^@./.test(f) && f.slice(1).replace(/\.+$/, ''), named = (c) => c.f === f || (at && c.page.replace(/\.+$/, '') === at);
+    const c = on >= 0 ? shown[on] : list && shown.length ? shown.find(named) || (shown.length === 1 ? shown[0] : null) : null;
     if (c) { e.preventDefault(); return go(c); }
     const all = list ? search(q.value) : [];
     q.form.action = (all.length && !all.some((x) => x.g === game) ? all[0].g : game).path;
