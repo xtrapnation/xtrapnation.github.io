@@ -95,6 +95,10 @@ async function refresh() {
   }
   const all = GAMES.reduce((n, g) => n + g.creators, 0).toLocaleString('en-US');
   swap(/(<span id="count">)[\d,]+/, (_, a) => a + all);
+  for (const g of GAMES) swap(new RegExp(`(<i id="${g.id}-n">)[\\d,]+`), (_, a) => a + g.creators.toLocaleString('en-US'));
+  // the texts for Google and link previews: a full hundred with a plus
+  const about = Math.floor(Number(String(all).replace(/\D/g, '')) / 100) * 100;
+  for (const what of ['name="description"', 'property="og:description"']) swap(new RegExp(`(<meta ${what} content="[^"]*?)[\\d,]+\\+`), (_, a) => a + about.toLocaleString('en-US') + '+');
   if (html !== before) fs.writeFileSync(FILE, html);
   if (wrong.length) throw new Error(wrong.join(' | '));
   console.log(html === before ? 'Nothing new' : `index.html has the newest numbers (${all} creators)`);
