@@ -164,7 +164,9 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 .foot::before{content:'';display:block;border-top:1px solid var(--line);margin-bottom:20px}
 .foot nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}
 .foot nav b{min-width:112px;color:var(--text);font-weight:700}
-.foot nav+p{margin-top:14px}
+/* YouTube's logo: their picture as it is, the word at least 20px high; the light theme gets the colour of their dark one */
+.ytb{display:table;margin:12px 0 4px;padding:10px 0}.ytb img{display:block}
+:root[data-theme=light] .ytb img{filter:invert(.843)}
 .foot nav a{color:var(--text-2);font-weight:600;padding:9px 0}
 .foot p+p{margin-top:4px;padding-bottom:44px}
 .foot p a{display:inline-block;padding:2px 0;color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
@@ -246,6 +248,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 <footer class="wrap foot">
   <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Most subscribed</a><a href="/geometry-dash/geometry-dash-youtubers-to-watch/">YouTubers to watch</a><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a><a href="/geometry-dash/ru/youtubery-geometry-dash/" hreflang="ru" lang="ru">На русском</a></nav>
   <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Most subscribed</a><a href="/gorilla-tag/gorilla-tag-youtubers-to-watch/">YouTubers to watch</a><a href="/gorilla-tag/gilla-youtubers/">Gilla YouTubers</a><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#compare">Compare creators</a></nav>
+  <a class="ytb" href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="/developed-with-youtube.png" width="195" height="24" alt="Developed with YouTube" loading="lazy"></a>
   <p>The numbers come from the YouTube Data API (<a href="https://www.youtube.com/t/terms">YouTube's terms</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a>). YouTube rounds subscriber counts. Ranks and growth are worked out by ChannelRanks, not by YouTube. <a href="/about/">About ChannelRanks</a></p>
   <p>By using ChannelRanks you agree to the <a href="/privacy/">privacy policy and terms</a>. Visits are counted without cookies or names: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
 </footer>
