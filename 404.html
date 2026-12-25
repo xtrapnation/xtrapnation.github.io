@@ -14,6 +14,18 @@ var old=/^\/Geometry-Dash-YouTuber-Tracker(\/.*)?$/i.exec(location.pathname);
 if(old){var q=location.search,h='';try{h=new URL(document.referrer).hostname}catch(e){}
 if(h&&h!==location.hostname&&!/[?&](ref|utm_source)=/.test(q))q+=(q?'&':'?')+'ref='+encodeURIComponent(h.replace(/^www\./,'').slice(0,40));
 location.replace('/geometry-dash'+(old[1]||'/')+q+location.hash)}
+// Short or slightly wrong addresses of a tracker: /gt, /GEOMETRY-DASH/, /gd/rankings, and /gd/<creator> for that creator's page.
+// (a name nobody has ends on the tracker's own 404 page, which offers a search)
+var m=/^\/(gd|geometry-?dash|gt|gtag|gorilla-?tag)(\/.*)?$/i.exec(location.pathname);
+if(m){var home=/^g(d|e)/i.test(m[1])?'/geometry-dash':'/gorilla-tag',rest=m[2]||'/',one=/^\/@?([^\/]+?)\/?$/.exec(rest),hash=location.hash;
+if(one){var name=one[1];try{name=decodeURIComponent(name)}catch(e){}
+if(!/^UC[\w-]{22}$/.test(name))name=name.replace(/^@/,'').toLowerCase();
+if(/^(rankings|uploads|compare|milestones|favourites)$/.test(name)){rest='/';hash='#'+name}
+else rest=name==='game'?'/higher-or-lower/':/^(c|es|ru|higher-or-lower)$|youtubers/.test(name)?'/'+name+'/':'/c/'+encodeURIComponent(name)}
+if(home+rest!==location.pathname){var q2=location.search,h2='';try{h2=new URL(document.referrer).hostname}catch(e){}
+if(h2&&h2!==location.hostname&&!/[?&](ref|utm_source)=/.test(q2))q2+=(q2?'&':'?')+'ref='+encodeURIComponent(h2.replace(/^www\./,'').slice(0,40));
+location.replace(home+rest+q2+hash)}}
+try{if(localStorage.getItem('gd-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('[name=theme-color]').content='#f3f6fa'}}catch(e){}
 </script>
 <style>
   html,body{margin:0;height:100%;background:#060a10;color:#e6edf5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
@@ -26,6 +38,8 @@ location.replace('/geometry-dash'+(old[1]||'/')+q+location.hash)}
   .go{margin-top:8px;padding:12px 22px;border-radius:12px;background:#29c2ee;color:#04121a;font-weight:700}
   .in{color:#6ad8f7;display:inline-block;padding:8px 10px}
   a:focus-visible{outline:2px solid #e6edf5;outline-offset:3px}
+  :root[data-theme=light],:root[data-theme=light] body{color-scheme:light;background:#f3f6fa;color:#0d1726}
+  :root[data-theme=light] p{color:#3c4b61}:root[data-theme=light] .go{background:#066c91;color:#fff}:root[data-theme=light] .in{color:#066c91}:root[data-theme=light] a:focus-visible{outline-color:#0d1726}
 </style>
 </head>
 <body>
