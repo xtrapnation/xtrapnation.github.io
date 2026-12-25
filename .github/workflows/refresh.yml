@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}   # the branch as it is now, not as it was when the run was asked for
+          fetch-depth: 0                # full history: tools/clean-history.mjs writes it again without the old numbers
 
       - uses: actions/setup-node@v5
         with:
@@ -36,8 +37,16 @@ jobs:
             # one game's file isn't right: the other game is still written and pushed, and the run fails at the end so you hear of it
             failed=0; node tools/refresh.mjs || failed=1
             if git diff --quiet -- index.html; then exit $failed; fi
+            online=$(git rev-parse HEAD)
             git commit -m "Newest numbers $(TZ=America/Los_Angeles date +%Y-%m-%d)" -- index.html
-            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit $failed; fi
+            # Only the newest numbers stay in the history (YouTube's rule: 30 days at most): this replaces the branch by the
+            # same one without the older ones. The lease refuses that when somebody pushed in the meantime.
+            if clean=$(node tools/clean-history.mjs) && [ -n "$clean" ]; then
+              if git push --force-with-lease="$GITHUB_REF_NAME:$online" origin "$clean:refs/heads/$GITHUB_REF_NAME"; then exit $failed; fi
+            else
+              echo "::warning::The older numbers couldn't be taken out of the history this time, so they're still in there. The newest ones went on as usual."
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then exit $failed; fi
+            fi
             # Somebody pushed at the same moment: drop this commit, take the page as it is now and write the numbers into that.
             echo "That didn't work (try $try of 5), trying again in a moment"
             git reset --hard HEAD~1
