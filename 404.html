@@ -16,8 +16,8 @@ if(h&&h!==location.hostname&&!/[?&](ref|utm_source)=/.test(q))q+=(q?'&':'?')+'re
 location.replace('/geometry-dash'+(old[1]||'/')+q+location.hash)}
 // Short or slightly wrong addresses of a tracker: /gt, /GEOMETRY-DASH/, /gd/rankings, and /gd/<creator> for that creator's page.
 // (a name nobody has ends on the tracker's own 404 page, which offers a search)
-var m=/^\/(gd|geometry-?dash|gt|gtag|gorilla-?tag)(\/.*)?$/i.exec(location.pathname);
-if(m){var home=/^g(d|e)/i.test(m[1])?'/geometry-dash':'/gorilla-tag',rest=m[2]||'/',one=/^\/@?([^\/]+?)\/?$/.exec(rest),hash=location.hash;
+var m=/^\/(gd|geometry-?dash|gt|gtag|gorilla-?tag|terraria)(\/.*)?$/i.exec(location.pathname);
+if(m){var home=/^g(d|e)/i.test(m[1])?'/geometry-dash':/^t/i.test(m[1])?'/terraria':'/gorilla-tag',rest=m[2]||'/',one=/^\/@?([^\/]+?)\/?$/.exec(rest),hash=location.hash;
 if(one){var name=one[1];try{name=decodeURIComponent(name)}catch(e){}
 if(!/^UC[\w-]{22}$/.test(name))name=name.replace(/^@/,'').toLowerCase();
 if(/^(rankings|uploads|compare|milestones|favourites)$/.test(name)){rest='/';hash='#'+name}
@@ -48,7 +48,7 @@ try{if(localStorage.getItem('gd-theme')==='light'){document.documentElement.data
   <h1>This page doesn't exist</h1>
   <p>The link may be old or have a typo in it.</p>
   <a class="go" href="/">Find a creator or see the rankings</a>
-  <p><a class="in" href="/geometry-dash/">Geometry Dash YouTubers</a> <a class="in" href="/gorilla-tag/">Gorilla Tag YouTubers</a></p>
+  <p><a class="in" href="/geometry-dash/">Geometry Dash YouTubers</a> <a class="in" href="/gorilla-tag/">Gorilla Tag YouTubers</a> <a class="in" href="/terraria/">Terraria YouTubers</a></p>
 </main>
 </body>
 </html>

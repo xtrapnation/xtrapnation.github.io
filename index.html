@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geometry Dash &amp; Gorilla Tag YouTubers ranked | ChannelRanks</title>
+<title>Geometry Dash, Gorilla Tag &amp; Terraria YouTubers | ChannelRanks</title>
 <!-- the number with a plus in this text and in og:description is filled in every night (tools/refresh.mjs): keep one there -->
-<meta name="description" content="Who has the most subscribers in Geometry Dash and Gorilla Tag? Search  YouTubers and see their rank, subscribers, views and uploads, updated every night.">
+<meta name="description" content="Who has the most subscribers in Geometry Dash, Gorilla Tag and Terraria? Search  YouTubers and see their rank, subscribers, views and uploads, updated every night.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://channelranks.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -14,14 +14,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060a10">
 <meta property="og:site_name" content="ChannelRanks">
-<meta property="og:title" content="Geometry Dash and Gorilla Tag YouTubers, ranked">
-<meta property="og:description" content="Find any Geometry Dash or Gorilla Tag creator and see where they rank.  channels, updated every night.">
+<meta property="og:title" content="Geometry Dash, Gorilla Tag and Terraria YouTubers, ranked">
+<meta property="og:description" content="Find any Geometry Dash, Gorilla Tag or Terraria creator and see where they rank.  channels, updated every night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://channelranks.com/">
-<meta property="og:image" content="https://channelranks.com/share-3.png">
+<meta property="og:image" content="https://channelranks.com/share-4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ChannelRanks: Geometry Dash and Gorilla Tag YouTubers, ranked">
+<meta property="og:image:alt" content="ChannelRanks: Geometry Dash, Gorilla Tag and Terraria YouTubers, ranked">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://channelranks.com/#website","name":"ChannelRanks","alternateName":"channelranks.com","url":"https://channelranks.com/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://channelranks.com/#org","name":"ChannelRanks","url":"https://channelranks.com/","logo":"https://channelranks.com/apple-touch-icon.png"}}
@@ -53,7 +53,11 @@
 :root[data-theme=light] [data-in=gt]{--accent:#a83a00;--link:#a83a00;--tail:rgba(168,58,0,.1);--tip:rgba(168,58,0,.66)}
 [data-door=gt]{--accent:#ff8a3d;--link:#ffb27d;--tail:rgba(255,138,61,.1)}
 :root[data-theme=light] [data-door=gt]{--accent:#a83a00;--link:#a83a00;--tail:rgba(168,58,0,.1)}
-body:not([data-game=gt]) [data-in=gt],body[data-game=gt] [data-in=gd]{display:none}
+[data-in=tr]{--accent:#a6d945;--link:#c9ee86;--tail:rgba(166,217,69,.1);--tip:rgba(166,217,69,.66)}
+:root[data-theme=light] [data-in=tr]{--accent:#4a6900;--link:#4a6900;--tail:rgba(74,105,0,.1);--tip:rgba(74,105,0,.62)}
+[data-door=tr]{--accent:#a6d945;--link:#c9ee86;--tail:rgba(166,217,69,.1)}
+:root[data-theme=light] [data-door=tr]{--accent:#4a6900;--link:#4a6900;--tail:rgba(74,105,0,.1)}
+body:not([data-game=gd]) [data-in=gd],body:not([data-game=gt]) [data-in=gt],body:not([data-game=tr]) [data-in=tr]{display:none}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -99,13 +103,13 @@ h1{font-size:clamp(34px,4.1vw,50px);line-height:1.04;font-weight:800;letter-spac
 .hits .none{display:block;color:var(--text-2);cursor:default;font-size:15px}
 .hits .ask{display:block;color:var(--link);font-weight:600}
 /* a door to each tracker */
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px;max-width:560px}
-.doors a{display:block;padding:16px;border:1px solid var(--line-2);border-radius:15px;background:linear-gradient(160deg,var(--tail),transparent 70%),var(--surface)}
+.doors{display:grid;gap:10px;margin-top:28px;max-width:560px}
+.doors a{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line-2);border-radius:15px;background:linear-gradient(100deg,var(--tail),transparent 70%),var(--surface)}
 .doors a:hover{border-color:var(--accent)}
-.doors b{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.doors b img{width:28px;height:28px;border-radius:50%}
-.doors small{display:block;margin-top:8px;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
-.doors span{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--link)}
+.doors b{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.doors b img{width:30px;height:30px;border-radius:50%}
+.doors small{margin-left:auto;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.doors span{font-size:14px;font-weight:600;color:var(--link);white-space:nowrap}
 .doors i{font-style:normal}
 .nb{white-space:nowrap}
 .all{font-size:15px;font-weight:600;color:var(--link);display:inline-block;padding:8px 0}
@@ -119,6 +123,8 @@ h1{font-size:clamp(34px,4.1vw,50px);line-height:1.04;font-weight:800;letter-spac
 .games i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .games [data-game=gt] i{background:#ff8a3d}
 :root[data-theme=light] .games [data-game=gt] i{background:#a83a00}
+.games [data-game=tr] i{background:#a6d945}
+:root[data-theme=light] .games [data-game=tr] i{background:#4a6900}
 .more{display:flex;flex-wrap:wrap;gap:0 24px}
 
 .part{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;margin-bottom:18px}
@@ -175,10 +181,9 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 @media (max-width:560px){.wrap{padding:0 18px}.head{height:64px}.hero{padding:20px 0 48px;gap:44px}.say{font-size:17px;margin-top:16px}.find{margin-top:26px}
   .ladder{--room:152px;--pic:40px;--no:32px}.ladder a{height:54px}.who{margin-left:5px}.who b{font-size:15px}.who span{font-size:14px}
   .band{padding:40px 0 44px}.steps{gap:24px 16px}.steps a{gap:0 11px}.steps .pic{width:42px;height:42px}.steps strong{font-size:20px}.steps .by{flex-direction:column;gap:0;font-size:13px}
-  .games{display:flex;margin-bottom:22px}.games button{flex:1;justify-content:center;padding:0 8px}.hits li{grid-template-columns:52px minmax(0,1fr) auto}.hits small{grid-area:2/2}.hits b{white-space:normal;overflow-wrap:anywhere}.foot nav b{flex-basis:100%}.foot nav+nav{margin-top:14px}.vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
-@media (max-width:560px){.doors{gap:10px;margin-top:16px}.doors a{padding:10px 12px}.doors b{font-size:15px;gap:7px}.doors b img{width:24px;height:24px}.doors small{display:none}}
-@media (max-width:360px){.doors{grid-template-columns:1fr 1fr}.doors b img{display:none}}
-@media (max-width:360px){.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 11px}.box{padding-left:12px;gap:8px}.box input{font-size:16px}
+  .games{display:flex;gap:2px;margin-bottom:22px}.games button{flex:1 1 auto;justify-content:center;gap:6px;padding:0 5px;font-size:14px}.games i{width:8px;height:8px}.hits li{grid-template-columns:52px minmax(0,1fr) auto}.hits small{grid-area:2/2}.hits b{white-space:normal;overflow-wrap:anywhere}.foot nav b{flex-basis:100%}.foot nav+nav{margin-top:14px}.vids{gap:26px 14px}.vids .t{font-size:15px}.vids p{font-size:13px}}
+@media (max-width:560px){.doors{gap:8px;margin-top:16px}.doors a{padding:8px 14px}.doors b{font-size:15px}.doors b img{width:26px;height:26px}.doors span{display:none}}
+@media (max-width:360px){.doors a{gap:8px;padding:8px 11px}.doors b{gap:8px}.doors small{font-size:13px}.games i{display:none}.games button{font-size:13.5px}.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 11px}.box{padding-left:12px;gap:8px}.box input{font-size:16px}
   .hits li{grid-template-columns:46px minmax(0,1fr) auto;gap:0 8px;padding:11px 8px}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
@@ -196,7 +201,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 <main class="wrap">
   <div class="hero">
     <div class="intro">
-      <h1><span class="nb">Geometry Dash</span> <span class="nb">and Gorilla Tag</span> YouTubers, ranked</h1>
+      <h1><span class="nb">Geometry Dash,</span> <span class="nb">Gorilla Tag</span> <span class="nb">and Terraria</span> YouTubers, ranked</h1>
       <p class="say" id="say">Subscribers, views and uploads of <span id="count"></span> creators, with new numbers every night.</p>
       <!-- without the script this opens the Geometry Dash tracker with the search filled in -->
       <form class="find" action="/geometry-dash/" role="search">
@@ -209,11 +214,11 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
         <ul class="hits" id="hits" role="listbox" aria-label="Creators" hidden></ul>
         <p class="sr" id="found" role="status"></p>
       </form>
-      <nav class="doors" aria-label="Trackers"><a href="/geometry-dash/" data-door="gd"><b><img src="/geometry-dash/logo-96.png?v=3" width="28" height="28" alt="">Geometry Dash</b><small><i id="gd-n"></i> creators</small><span>Open the ranking</span></a><a href="/gorilla-tag/" data-door="gt" data-needs="gt"><b><img src="/gorilla-tag/logo-96.png?v=3" width="28" height="28" alt="">Gorilla Tag</b><small><i id="gt-n"></i> creators</small><span>Open the ranking</span></a></nav>
+      <nav class="doors" aria-label="Trackers"><a href="/geometry-dash/" data-door="gd"><b><img src="/geometry-dash/logo-96.png?v=3" width="28" height="28" alt="">Geometry Dash</b><small><i id="gd-n"></i> creators</small><span>Open the ranking</span></a><a href="/gorilla-tag/" data-door="gt" data-needs="gt"><b><img src="/gorilla-tag/logo-96.png?v=3" width="28" height="28" alt="">Gorilla Tag</b><small><i id="gt-n"></i> creators</small><span>Open the ranking</span></a><a href="/terraria/" data-door="tr" data-needs="tr"><b><img src="/terraria/logo-96.png?v=3" width="28" height="28" alt="">Terraria</b><small><i id="tr-n"></i> creators</small><span>Open the ranking</span></a></nav>
     </div>
 
     <div>
-      <div class="games" role="group" aria-label="Game"><button type="button" data-game="gd" aria-pressed="true"><i></i>Geometry Dash</button><button type="button" data-game="gt" aria-pressed="false" data-needs="gt"><i></i>Gorilla Tag</button></div>
+      <div class="games" role="group" aria-label="Game"><button type="button" data-game="gd" aria-pressed="true"><i></i>Geometry Dash</button><button type="button" data-game="gt" aria-pressed="false" data-needs="gt"><i></i>Gorilla Tag</button><button type="button" data-game="tr" aria-pressed="false" data-needs="tr"><i></i>Terraria</button></div>
       <section data-in="gd" id="gd" aria-labelledby="gd-top-h" data-night="" data-creators="">
         <div class="part"><h2 id="gd-top-h">Most subscribed in Geometry Dash</h2><p class="when">Numbers from <time id="gd-day"></time></p></div>
         <div class="ladder"><div class="axis" id="gd-axis" aria-hidden="true"></div><ol id="gd-top"></ol></div>
@@ -223,6 +228,11 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
         <div class="part"><h2 id="gt-top-h">Most subscribed in Gorilla Tag</h2><p class="when">Numbers from <time id="gt-day"></time></p></div>
         <div class="ladder"><div class="axis" id="gt-axis" aria-hidden="true"></div><ol id="gt-top"></ol></div>
         <p class="more"><a class="all" href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Top 100 Gorilla Tag YouTubers</a><a class="all" href="/gorilla-tag/higher-or-lower/">Today's game: who has more subscribers?</a><a class="all" href="/gorilla-tag/#suggest">Suggest a channel</a></p>
+      </section>
+      <section data-in="tr" id="tr" aria-labelledby="tr-top-h" data-night="" data-creators="">
+        <div class="part"><h2 id="tr-top-h">Most subscribed in Terraria</h2><p class="when">Numbers from <time id="tr-day"></time></p></div>
+        <div class="ladder"><div class="axis" id="tr-axis" aria-hidden="true"></div><ol id="tr-top"></ol></div>
+        <p class="more"><a class="all" href="/terraria/most-subscribed-terraria-youtubers/">Top 100 Terraria YouTubers</a><a class="all" href="/terraria/higher-or-lower/">Today's game: who has more subscribers?</a><a class="all" href="/terraria/#suggest">Suggest a channel</a></p>
       </section>
     </div>
   </div>
@@ -243,11 +253,20 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
     <div class="part"><h2 id="gt-vids-h">Most watched longform videos this week by Gorilla Tag YouTubers</h2><a class="all" href="/gorilla-tag/#uploads?w=7&amp;k=long">See all top uploads</a></div>
     <ul class="vids" id="gt-vids"></ul>
   </section>
+  <section class="band" data-in="tr" id="tr-steps-part" aria-labelledby="tr-steps-h">
+    <div class="part"><h2 id="tr-steps-h">Newest Terraria milestones</h2><a class="all" href="/terraria/#milestones?t=recent&amp;min=50k">See all milestones</a></div>
+    <ul class="steps" id="tr-steps"></ul>
+  </section>
+  <section class="band" data-in="tr" id="tr-vids-part" aria-labelledby="tr-vids-h">
+    <div class="part"><h2 id="tr-vids-h">Most watched longform videos this week by Terraria YouTubers</h2><a class="all" href="/terraria/#uploads?w=7&amp;k=long">See all top uploads</a></div>
+    <ul class="vids" id="tr-vids"></ul>
+  </section>
 </main>
 
 <footer class="wrap foot">
   <nav aria-label="Geometry Dash pages"><b>Geometry Dash</b><a href="/geometry-dash/most-subscribed-geometry-dash-youtubers/">Most subscribed</a><a href="/geometry-dash/c/">All creators</a><a href="/geometry-dash/#compare">Compare creators</a><a href="/geometry-dash/es/youtubers-de-geometry-dash/" hreflang="es" lang="es">En español</a><a href="/geometry-dash/ru/youtubery-geometry-dash/" hreflang="ru" lang="ru">На русском</a></nav>
   <nav aria-label="Gorilla Tag pages" data-needs="gt"><b>Gorilla Tag</b><a href="/gorilla-tag/most-subscribed-gorilla-tag-youtubers/">Most subscribed</a><a href="/gorilla-tag/gorilla-tag-youtubers-to-watch/">YouTubers to watch</a><a href="/gorilla-tag/gilla-youtubers/">Gilla YouTubers</a><a href="/gorilla-tag/c/">All creators</a><a href="/gorilla-tag/#compare">Compare creators</a></nav>
+  <nav aria-label="Terraria pages" data-needs="tr"><b>Terraria</b><a href="/terraria/most-subscribed-terraria-youtubers/">Most subscribed</a><a href="/terraria/terraria-youtubers-who-stopped/">Who stopped</a><a href="/terraria/c/">All creators</a><a href="/terraria/#compare">Compare creators</a><a href="/terraria/es/youtubers-de-terraria/" hreflang="es" lang="es">En español</a><a href="/terraria/ru/youtubery-terraria/" hreflang="ru" lang="ru">На русском</a></nav>
   <a class="ytb" href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="/developed-with-youtube.png" width="195" height="24" alt="Developed with YouTube" loading="lazy"></a>
   <p>The numbers come from the YouTube Data API (<a href="https://www.youtube.com/t/terms">YouTube's terms</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a>). YouTube rounds subscriber counts. Ranks and growth are worked out by ChannelRanks, not by YouTube. <a href="/about/">About ChannelRanks</a></p>
   <p>By using ChannelRanks you agree to the <a href="/privacy/">privacy policy and terms</a>. Visits are counted without cookies or names: <a href="/geometry-dash/#what-we-count">what we count</a>.</p>
@@ -255,7 +274,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 
 <script>
 // Everything between here and the lists above comes from two files each tracker makes every night (scripts/site-data.mjs in
-// the geometry-dash and gorilla-tag repositories). What's already in the page is written by tools/refresh.mjs every night,
+// the geometry-dash, gorilla-tag and terraria repositories). What's already in the page is written by tools/refresh.mjs every night,
 // with the functions below: search engines, visitors without scripts and the first look use that, and newer numbers take its
 // place. The page always says which night they're from.
 // One more game: a line in GAMES (here and in tools/refresh.mjs), its parts above (copy the ones with "gt"), its colour in
@@ -263,7 +282,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-  const GAMES = [{ id: 'gd', name: 'Geometry Dash', path: '/geometry-dash/' }, { id: 'gt', name: 'Gorilla Tag', path: '/gorilla-tag/' }];
+  const GAMES = [{ id: 'gd', name: 'Geometry Dash', path: '/geometry-dash/' }, { id: 'gt', name: 'Gorilla Tag', path: '/gorilla-tag/' }, { id: 'tr', name: 'Terraria', path: '/terraria/' }];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   // the same number formats as the tracker (scripts/creator-page.mjs)
   const subs = (n) => n >= 9.995e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 999.5e3 ? (n / 1e6).toFixed(2) + 'M' : n >= 99.95e3 ? Math.round(n / 1e3) + 'K' : n >= 9.995e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : String(n);
@@ -355,7 +374,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
   }
   // nobody has it in their name: first without the words people add ("k9 vr", "npesta gd"), then names that are nearly the same
   function near(text) {
-    const less = flat(text).split(/\s+/).filter((w) => !/^(gd|gmd|gt|gtag|vr|yt|youtube|channel|geometry|dash|gorilla|tag)$/.test(w)).join(' ');
+    const less = flat(text).split(/\s+/).filter((w) => !/^(gd|gmd|gt|gtag|vr|yt|youtube|channel|geometry|dash|gorilla|tag|terraria)$/.test(w)).join(' ');
     if (less && less !== flat(text)) { const l = search(less); if (l.length) return l; }
     const t = tight(less || flat(text)); if (t.length < 4) return [];
     const max = t.length < 7 ? 1 : 2, out = [];

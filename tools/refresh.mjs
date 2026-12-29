@@ -2,16 +2,16 @@
 // night's lists too. It reads the file each tracker makes every night (data/front.json) and draws the lists with the
 // page's own functions, so they look the same as when the page draws them itself.
 //
-//   node tools/refresh.mjs                                      from the two public repositories (the nightly workflow)
-//   node tools/refresh.mjs ../geometry-dash ../gorilla-tag      from folders on this computer
+//   node tools/refresh.mjs                                      from the public repositories (the nightly workflow)
+//   node tools/refresh.mjs ../geometry-dash ../gorilla-tag ../terraria      from folders on this computer
 //
 // If anything about a game's data isn't right (missing, incomplete, days old, older than what the page has), that game
-// stays as it is in the page, the other one is still written, and it says what was wrong at the end. Numbers that
+// stays as it is in the page, the others are still written, and it says what was wrong at the end. Numbers that
 // couldn't be renewed for 25 days are taken out: they are too old to show. Nothing newer than the page: nothing is written.
 
 import fs from 'node:fs';
 
-const GAMES = [{ id: 'gd', repo: 'geometry-dash' }, { id: 'gt', repo: 'gorilla-tag' }];
+const GAMES = [{ id: 'gd', repo: 'geometry-dash' }, { id: 'gt', repo: 'gorilla-tag' }, { id: 'tr', repo: 'terraria' }];
 const FILE = new URL('../index.html', import.meta.url), folders = process.argv.slice(2);
 const HOUR = 36e5, MAX_AGE = 72 * HOUR;       // a tracker that missed one or two nights is fine, longer isn't
 const TOO_OLD = 25 * 24 * HOUR;               // numbers in the page that are older than this are taken out

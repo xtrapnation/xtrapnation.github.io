@@ -3,3 +3,4 @@ Allow: /
 Sitemap: https://channelranks.com/sitemap.xml
 Sitemap: https://channelranks.com/geometry-dash/sitemap.xml
 Sitemap: https://channelranks.com/gorilla-tag/sitemap.xml
+Sitemap: https://channelranks.com/terraria/sitemap.xml
