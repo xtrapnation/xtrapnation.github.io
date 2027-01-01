@@ -186,6 +186,8 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
 @media (max-width:360px){.doors a{gap:8px;padding:8px 11px}.doors b{gap:8px}.doors small{font-size:13px}.games i{display:none}.games button{font-size:13.5px}.vids{grid-template-columns:minmax(0,1fr)}.go{padding:0 11px}.box{padding-left:12px;gap:8px}.box input{font-size:16px}
   .hits li{grid-template-columns:46px minmax(0,1fr) auto;gap:0 8px;padding:11px 8px}}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
+/* Windows' high-contrast mode drops background colours: what's chosen gets an outline, and the bars keep theirs */
+@media (forced-colors:active){.games button[aria-pressed=true],.hits li[aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}.bar,.games i{forced-color-adjust:none}}
 </style>
 <noscript><style>.games{display:none}body [data-in]:not([hidden]){display:block!important}</style></noscript>
 </head>

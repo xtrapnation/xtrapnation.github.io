@@ -17,11 +17,11 @@ export function withoutNumbers(html) {
   if (!html.includes('id="count"')) return html;              // (the first page had no numbers)
   return html
     .replace(/(<(?:body|section)\b[^>]* data-night=")[^"]*"/g, '$1"').replace(/(<section\b[^>]* data-creators=")\d+"/g, '$1"')
-    .replace(/<time id="((?:g[dt]-)?day)"[^>]*>[^<]*<\/time>/g, '<time id="$1"></time>')
-    .replace(/(<div class="axis" id="(?:g[dt]-)?axis"[^>]*>).*?<\/div>/g, '$1</div>')
-    .replace(/(<(ol|ul)\b[^>]* id="(?:g[dt]-)?(?:top|steps|vids)"[^>]*>|<(ol|ul) id="(?:g[dt]-)?(?:top|steps|vids)"[^>]*>)[^]*?<\/(?:ol|ul)>/g, (_, open, a, b) => `${open}</${a || b}>`)
-    .replace(/(<section class="band"[^>]* id="(?:g[dt]-)?(?:steps|vids)-part"[^>]*?) hidden>/g, '$1>')
-    .replace(/(<span id="count">|<i id="g[dt]-n">)[\d,]+/g, '$1')
+    .replace(/<time id="((?:(?:g[dt]|tr)-)?day)"[^>]*>[^<]*<\/time>/g, '<time id="$1"></time>')
+    .replace(/(<div class="axis" id="(?:(?:g[dt]|tr)-)?axis"[^>]*>).*?<\/div>/g, '$1</div>')
+    .replace(/(<(ol|ul)\b[^>]* id="(?:(?:g[dt]|tr)-)?(?:top|steps|vids)"[^>]*>|<(ol|ul) id="(?:(?:g[dt]|tr)-)?(?:top|steps|vids)"[^>]*>)[^]*?<\/(?:ol|ul)>/g, (_, open, a, b) => `${open}</${a || b}>`)
+    .replace(/(<section class="band"[^>]* id="(?:(?:g[dt]|tr)-)?(?:steps|vids)-part"[^>]*?) hidden>/g, '$1>')
+    .replace(/(<span id="count">|<i id="(?:g[dt]|tr)-n">)[\d,]+/g, '$1')
     .replace(/(<meta (?:name|property)="(?:og:)?description" content="[^"]*?)[\d,]+\+/g, '$1');
 }
 const MIXED = { 'index.html': withoutNumbers };      // ours, with some of the numbers in it: it stays, without those
